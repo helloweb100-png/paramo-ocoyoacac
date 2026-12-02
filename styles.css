@@ -323,6 +323,13 @@ html:not(.expand-ready) .expand__eye{position:relative;top:auto;padding-top:60px
 .gcard figcaption b{font-family:var(--f-display);font-weight:300;font-size:1.5rem;line-height:1.1}
 .gcard figcaption span:last-child{color:var(--niebla-2);font-size:.92rem}
 .gcard .mono{color:var(--laton)}
+.gcard--video{flex-basis:58.5vw}
+.gcard__vid{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000}
+.gcard__vid video{display:block;width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;left:50%;top:74%;width:72px;height:72px;margin:-36px 0 0 -36px;border:0;border-radius:50%;background:var(--laton);color:var(--verde-noche);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(200,164,106,.25);transition:transform .3s var(--ease-out),opacity .3s}
+.vplay svg{width:28px;height:28px;margin-left:4px}
+.vplay:hover{transform:scale(1.06)}
+.gcard__vid.is-playing .vplay{opacity:0;pointer-events:none}
 .gpanel--end{align-items:flex-start;gap:22px;position:relative;overflow:hidden}
 .gpanel__sym{position:absolute;width:90%;opacity:.07;right:-20%;top:50%;translate:0 -50%;pointer-events:none}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
@@ -339,6 +346,8 @@ html:not(.expand-ready) .expand__eye{position:relative;top:auto;padding-top:60px
   .gal-ready .gcard__img{aspect-ratio:auto;height:72svh;position:relative}
   .gal-ready .gcard__img img{position:absolute;top:0;left:-9%;width:118%;max-width:none;height:100%;transform:translate3d(var(--px,0%),0,0)}
   .gal-ready .gcard figcaption{width:100%}
+  .gal-ready .gcard--video{width:calc(72svh*.5625)}
+  .gal-ready .gcard__vid{aspect-ratio:auto;height:72svh}
   .gal-ready .gallery__bar{display:block;position:relative;height:2px;background:rgba(238,242,230,.15);margin-top:34px;width:min(260px,100%)}
   .gal-ready .gallery__bar i{position:absolute;inset:0;background:var(--laton);transform:scaleX(var(--gp,0));transform-origin:0 50%}
   .gal-ready .swipe{display:none}
@@ -505,6 +514,7 @@ html:not(.expand-ready) .expand__eye{position:relative;top:auto;padding-top:60px
 .ccard li{display:flex;flex-direction:column;gap:2px}
 .ccard .mono{color:var(--laton)}
 .ccard a{font-family:var(--f-display);font-size:1.5rem;text-decoration:none}
+.ccard__name{font-family:var(--f-display);font-size:1.5rem}
 .glass{background:rgba(238,242,230,.06);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(238,242,230,.16);border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;gap:22px}
 .fld{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
 .fld>span,.fld legend{font-weight:600;font-size:.95rem;padding:0}

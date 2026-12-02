@@ -507,6 +507,16 @@ const WHATSAPP_NUMBER = "527221560925";
     if (dots[0]) dots[0].classList.add('on');
   });
 
+  /* Video de Carisma: botón de reproducir sobre la portada */
+  safe('video', function () {
+    $$('.gcard__vid').forEach(function (w) {
+      var v = $('video', w), b = $('.vplay', w); if (!v || !b) return;
+      b.addEventListener('click', function () { v.play(); });
+      v.addEventListener('play', function () { w.classList.add('is-playing'); });
+      v.addEventListener('pause', function () { w.classList.remove('is-playing'); });
+    });
+  });
+
   /* ---------------------------------------------------------------- S6 Maqueta 3D */
   safe('maqueta', function () {
     var model = $('#maq'); if (!model) return;
@@ -533,11 +543,15 @@ const WHATSAPP_NUMBER = "527221560925";
       d.style.cssText = 'left:0;top:0;width:22px;height:28px;margin:-14px 0 0 -11px;transform:translate3d(' + x + 'px,' + y + 'px,' + z + 'px)';
       model.appendChild(d);
     }
-    makeBox(200, 90, 120, 0, 15, 0);
-    makeBox(130, 80, 100, -35, -70, -10);
-    [[45, -40], [95, -40], [45, 40], [95, 40]].forEach(function (p) { makeBox(3, 40, 3, p[0], -50, p[1]); });
-    [-40, -20, 0, 20, 40].forEach(function (z) { makeBox(60, 3, 4, 70, -71, z); });
-    win(-70, 20, 60.5); win(-20, 20, 60.5); win(-35, -70, 40.5);
+    /* Nivel 1 (planta baja) y nivel 2 (planta alta, ligeramente volada como en el render) */
+    makeBox(200, 60, 120, 0, 30, 0);
+    makeBox(200, 60, 126, 0, -30, 3);
+    /* Nivel 3 · roof top: volumen de escalera y medio baño + terraza con pérgola y barandal de cristal */
+    makeBox(72, 44, 60, -54, -82, -22);
+    makeBox(196, 14, 1, 0, -67, 65);
+    [[-92, 12], [92, 12], [-92, 62], [92, 62]].forEach(function (p) { makeBox(3, 44, 3, p[0], -82, p[1]); });
+    [14, 26, 38, 50, 62].forEach(function (z) { makeBox(188, 3, 4, 0, -105, z); });
+    win(-65, 30, 60.5); win(-15, 30, 60.5); win(-45, -30, 66.5); win(35, -30, 66.5); win(-54, -74, 8.5);
     var sec = $('.alb');
     if (sec && !reduce) {
       engine.add(function () {
