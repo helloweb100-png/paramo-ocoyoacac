@@ -515,6 +515,10 @@ html:not(.expand-ready) .expand__eye{position:relative;top:auto;padding-top:60px
 .ccard .mono{color:var(--laton)}
 .ccard a{font-family:var(--f-display);font-size:1.5rem;text-decoration:none}
 .ccard__name{font-family:var(--f-display);font-size:1.5rem}
+.mapcard{margin-top:22px;border:1px solid rgba(238,242,230,.14);border-radius:20px;overflow:hidden;background:rgba(7,20,11,.4)}
+.mapcard iframe{display:block;width:100%;height:260px;border:0;filter:grayscale(.3)}
+.mapcard__foot{display:grid;gap:14px;justify-items:start;padding:16px 22px 20px}
+.mapcard__foot p{font-size:.9rem;color:var(--niebla-2)}
 .glass{background:rgba(238,242,230,.06);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(238,242,230,.16);border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;gap:22px}
 .fld{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
 .fld>span,.fld legend{font-weight:600;font-size:.95rem;padding:0}
